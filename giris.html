@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş yap | RealFrame</title>
+  <meta name="description" content="RealFrame hesabına giriş yap veya kayıt ol.">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust" id="ust"></header>
+  <script src="js/ortak.js"></script>
+
+  <main id="icerik">
+    <section class="arac">
+      <div class="arac-duzen">
+        <div><h1>Analizlerin tek yerde dursun</h1><p>Hesabınla geçmiş sonuçlarına ve raporlarına dönebilirsin. Fotoğraf analiz etmek için üye olman gerekmez.</p>
+          <p style="margin-top:28px"><a href="panel.html">Örnek kullanıcı panelini gör</a></p></div>
+        <div class="form-kart">
+          <div class="sekmeler" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="giris-formu">Giriş yap</button><button type="button" role="tab" aria-selected="false" aria-controls="kayit-formu">Kayıt ol</button></div>
+          <form id="giris-formu" data-bagli-degil>
+            <label class="alan">E-posta<input id="giris-eposta" type="email" autocomplete="email" required></label>
+            <label class="alan">Şifre<input id="giris-sifre" type="password" autocomplete="current-password" required></label>
+            <button class="dugme" type="submit">Giriş yap</button>
+            <p class="form-not not" role="status" hidden>Üyelik sistemi henüz açılmadı. Yazdığın bilgiler gönderilmedi ve saklanmadı.</p>
+          </form>
+          <form id="kayit-formu" data-bagli-degil hidden>
+            <label class="alan">Ad soyad<input id="kayit-ad" autocomplete="name" required></label>
+            <label class="alan">E-posta<input id="kayit-eposta" type="email" autocomplete="email" required></label>
+            <label class="alan">Şifre (en az 8 karakter)<input id="kayit-sifre" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button class="dugme" type="submit">Kayıt ol</button>
+            <p class="form-not not" role="status" hidden>Üyelik sistemi henüz açılmadı. Yazdığın bilgiler gönderilmedi ve saklanmadı.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt"></footer>
+</body>
+</html>

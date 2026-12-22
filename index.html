@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealFrame: Bu görsel gerçek mi?</title>
+  <meta name="description" content="Fotoğraflardaki deepfake ve yapay zekâ izlerini arayan, sonucu sade bir dille anlatan analiz sitesi.">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust" id="ust"></header>
+  <script src="js/ortak.js"></script>
+
+  <main id="icerik">
+    <section class="giris-alani">
+      <img class="giris-gorsel" src="gorsel/el-sikisma.webp" width="1500" height="1500" alt="Biri noktalardan, diğeri dijital çizgilerden oluşan iki elin tokalaşması">
+      <div class="giris-metin">
+        <h1>Bu görsel gerçek mi, <span>yoksa yapay zekâ mı?</span></h1>
+        <p>Bir fotoğrafı yükle. Yapay zekânın bıraktığı izleri birlikte arayalım, sonucu sade bir dille anlatalım.</p>
+        <div class="dugmeler koyu" style="background:none">
+          <a class="dugme acik" href="deepfake-analizi.html">Görsel yükle</a>
+          <a class="dugme cizgili" href="nasil-calisir.html">Nasıl çalışır?</a>
+        </div>
+      </div>
+      <dl class="serit">
+        <div><dt>3 araç</dt><dd>Deepfake, yapay görsel ve yüz karşılaştırma</dd></div>
+        <div><dt>Yüz yüz sonuç</dt><dd>Fotoğraftaki her kişi ayrı değerlendirilir</dd></div>
+        <div><dt>Isı haritası</dt><dd>Şüpheli bölgeler fotoğrafın üzerinde görünür</dd></div>
+        <div><dt>JPG, PNG, WEBP</dt><dd>En fazla 10 MB büyüklüğünde fotoğraf</dd></div>
+      </dl>
+    </section>
+
+    <section class="bolum" id="araclar">
+      <div class="tanitim">
+        <div>
+          <p class="on">Gözle ayırt etmek her geçen gün zorlaşıyor.</p>
+          <h2>Şüphelendiğin fotoğrafa daha yakından bak</h2>
+          <a class="dugme" href="deepfake-nedir.html">Deepfake nedir?</a>
+        </div>
+        <div class="ikili">
+          <figure><img src="gorsel/yuz-gercek.webp" width="960" height="1120" alt="Noktalardan oluşan yüz" loading="lazy"><figcaption>Gerçek yüz</figcaption></figure>
+          <figure><img src="gorsel/yuz-dijital.webp" width="960" height="1120" alt="Dijital çizgilerden oluşan yüz" loading="lazy"><figcaption>Dijital kopyası</figcaption></figure>
+        </div>
+      </div>
+      <div class="kartlar">
+        <a class="kart" href="deepfake-analizi.html"><h3>Deepfake Analizi</h3><strong>Bu yüz değiştirilmiş mi?</strong><p>Fotoğraftaki yüzleri bulur, her birinde oynama izi arar.</p><span class="git">Yüzü analiz et</span></a>
+        <a class="kart" href="yapay-gorsel-analizi.html"><h3>Yapay Zekâ Görsel Analizi</h3><strong>Bu fotoğraf hiç çekildi mi?</strong><p>Görselin tamamına bakar, yapay zekâ üretimi olma olasılığını hesaplar.</p><span class="git">Görseli analiz et</span></a>
+        <a class="kart" href="yuz-karsilastirma.html"><h3>Yüz Karşılaştırma</h3><strong>İki fotoğraftaki kişi aynı mı?</strong><p>İki yüzü DeepFace ile karşılaştırır, benzerlik oranını verir.</p><span class="git">Yüzleri karşılaştır</span></a>
+      </div>
+    </section>
+
+    <section class="bolum koyu" id="sonuc">
+      <div class="bolum-bas">
+        <h2>Sonuç yalnızca bir yüzde değil</h2>
+        <p>Kararı, nedenini ve şüpheli bölgeleri aynı ekranda görürsün. Yüzlere dokunarak dene.</p>
+      </div>
+      <div data-ornek="deepfake"></div>
+    </section>
+
+    <section class="bolum">
+      <div class="bolum-bas"><h2>Üç adımda analiz</h2></div>
+      <ol class="adimlar">
+        <li><img src="gorsel/adim-yukle.webp" width="960" height="720" alt="Yüklenen fotoğraftaki yüz" loading="lazy"><h3>1. Fotoğrafı yükle</h3><p>Dosyayı sürükle veya cihazından seç.</p></li>
+        <li><img src="gorsel/adim-yuz-bul.webp" width="960" height="720" alt="Üzerinde ölçüm noktaları olan yüz" loading="lazy"><h3>2. Yüz bulunsun</h3><p>Yüzün yeri ve ölçüm noktaları belirlenir.</p></li>
+        <li><img src="gorsel/adim-sonuc.webp" width="960" height="720" alt="Şüpheli bölgeleri renklendirilmiş yüz" loading="lazy"><h3>3. Sonucu incele</h3><p>Kararı, olasılığı ve şüpheli bölgeleri gör.</p></li>
+      </ol>
+    </section>
+
+    <section class="bolum antrasit">
+      <div class="bolum-bas"><h2>Kimler kullanabilir?</h2></div>
+      <div class="kimler">
+        <div><h3>Gazeteciler</h3><p>Haberde kullanmadan önce bir fotoğrafı ön kontrolden geçirmek için.</p></div>
+        <div><h3>Öğretmenler ve öğrenciler</h3><p>Medya okuryazarlığını gerçek örnekler üzerinden çalışmak için.</p></div>
+        <div><h3>Kurumlar</h3><p>Gönderilen profil ve başvuru fotoğraflarını incelemek için.</p></div>
+        <div><h3>Sosyal medya kullanıcıları</h3><p>Paylaşmadan önce bir fotoğraftan emin olmak için.</p></div>
+      </div>
+    </section>
+
+    <section class="bolum sorular">
+      <h2>Sık sorulan sorular</h2>
+      <div>
+        <details open><summary>Sonuç kesin mi?</summary><p>Hayır. Sonuç bir olasılıktır ve yanılabilir. Önemli bir karar vermeden önce fotoğrafın kaynağını da araştır.</p></details>
+        <details><summary>Deepfake ile yapay görsel arasındaki fark ne?</summary><p>Deepfake'te gerçek bir kişinin yüzü değiştirilir veya taklit edilir. Yapay görselde ise fotoğrafın tamamı bilgisayar tarafından üretilmiş olabilir.</p></details>
+        <details><summary>Fotoğrafım saklanıyor mu?</summary><p>Şu anki sürümde fotoğraf cihazından hiç çıkmaz, yalnızca tarayıcında gösterilir. Analiz motoru bağlandığında bu bilgi güncellenecek.</p></details>
+        <details><summary>Fotoğrafta birden fazla kişi varsa ne olur?</summary><p>Her yüz ayrı işaretlenir ve ayrı sonuç alır. Birinin sonucu diğerini etkilemez.</p></details>
+        <details><summary>Video analiz edebilir miyim?</summary><p>Hayır, şimdilik yalnızca fotoğraf yükleyebilirsin.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt"></footer>
+  <script src="js/ornekler.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analiz.js"></script>
+</body>
+</html>

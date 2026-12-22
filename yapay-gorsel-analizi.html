@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zekâ Görsel Analizi | RealFrame</title>
+  <meta name="description" content="Bir görselin yapay zekâ üretimi olma olasılığını incele.">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust" id="ust"></header>
+  <script src="js/ortak.js"></script>
+
+  <main id="icerik">
+    <section class="arac" data-arac="yapay-gorsel">
+      <div class="arac-duzen">
+        <div>
+          <h1>Bu fotoğraf hiç çekildi mi?</h1>
+          <p>İnsan, manzara, ürün fark etmez. Görselin tamamına bakıp yapay zekâ üretimi olma olasılığını gösterelim.</p>
+          <ul class="maddeler">
+            <li>Fotoğrafta yüz olması gerekmez</li>
+            <li>Fotoğrafın en büyük halini yükle</li>
+            <li>Filtreler ve sıkıştırma sonucu etkileyebilir</li>
+          </ul>
+        </div>
+        <div class="yukle" id="yukle">
+          <div id="gorsel-1" data-yukleme></div>
+          <div class="yukle-alt"><button class="dugme acik" type="button" data-baslat disabled>Analizi başlat</button></div>
+          <div class="bilgi" role="status" data-durum hidden></div>
+          <p class="gizlilik">Bu sürümde fotoğrafın cihazından çıkmaz ve saklanmaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum" id="sonuc">
+      <div class="bolum-bas"><h2>Sonucun böyle görünecek</h2><p>Bu örnekte işaretler yetersiz kaldığı için karar belirsiz.</p></div>
+      <div data-ornek="yapay-gorsel"></div>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt"></footer>
+  <script src="js/ornekler.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analiz.js"></script>
+</body>
+</html>

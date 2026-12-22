@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nasıl Çalışır? | RealFrame</title>
+  <meta name="description" content="Yüklenen fotoğrafın sonuca dönüşene kadar geçtiği adımlar.">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust" id="ust"></header>
+  <script src="js/ortak.js"></script>
+
+  <main id="icerik">
+    <section class="sayfa-bas gorselli">
+      <div><h1>Fotoğraf nasıl sonuca dönüşür?</h1><p>Önce yüz bulunur, sonra izler aranır, en sonunda bulunanlar anlaşılır bir karara çevrilir. Bu sayfa sistemin tasarımını anlatır; analiz motoru henüz geliştiriliyor.</p></div>
+      <img src="gorsel/adim-yuz-bul.webp" width="960" height="720" alt="Üzerinde ölçüm noktaları olan yüz">
+    </section>
+    <section class="bolum">
+      <div class="yanyana">
+        <div class="bolum-bas"><h2>Deepfake analizinin adımları</h2><p>Aynı sıra her yüz için ayrı ayrı uygulanır.</p></div>
+        <ol class="liste">
+          <li><b>Dosya kontrolü</b><span>Dosyanın türü ve boyutu kontrol edilir.</span></li>
+          <li><b>Yüz bulma</b><span>Fotoğraftaki her yüzün yeri belirlenir ve yüz düzleştirilir.</span></li>
+          <li><b>İz arama</b><span>Model; geçişlere, dokuya ve ışığa bakarak bir olasılık hesaplar.</span></li>
+          <li><b>Isı haritası</b><span>Kararı en çok etkileyen bölgeler renklendirilir.</span></li>
+          <li><b>Sonuç</b><span>Olasılık; gerçek, belirsiz veya sahte kararına çevrilir ve açıklanır.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="bolum koyu">
+      <div class="yanyana">
+        <div class="bolum-bas"><h2>Üç araç, üç ayrı soru</h2><p>Bir aracın cevabı diğerinin yerine geçmez. Örneğin yüz karşılaştırma, iki yüzün benzediğini söyler; fotoğrafın sahte olup olmadığını söylemez.</p></div>
+        <ul class="liste">
+          <li><b>Deepfake Analizi</b><span>Yalnızca yüz bölgesine bakar. Yüz değiştirilmiş mi?</span></li>
+          <li><b>Yapay Zekâ Görsel Analizi</b><span>Görselin tamamına bakar. Yapay zekâ mı üretti?</span></li>
+          <li><b>Yüz Karşılaştırma</b><span>DeepFace her yüzü bir sayı dizisine çevirir ve iki dizinin yakınlığını ölçer.</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="bolum">
+      <div class="yanyana">
+        <div class="bolum-bas"><h2>Sistem nerede yanılabilir?</h2><p>Bu yüzden arada kalan sonuçlara "belirsiz" deriz ve kararı zorlamayız.</p></div>
+        <ul class="liste">
+          <li><b>Düşük kalite</b><span>Küçük, bulanık veya çok sıkıştırılmış fotoğraflarda izler kaybolur.</span></li>
+          <li><b>Filtre ve rötuş</b><span>Güzellik filtreleri gerçek bir fotoğrafı şüpheli gösterebilir.</span></li>
+          <li><b>Yeni yöntemler</b><span>Modelin eğitimde görmediği bir teknik gözden kaçabilir.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt"></footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim | RealFrame</title>
+  <meta name="description" content="RealFrame ile iletişime geç.">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust" id="ust"></header>
+  <script src="js/ortak.js"></script>
+
+  <main id="icerik">
+    <section class="arac">
+      <div class="arac-duzen">
+        <div><h1>Bize yaz</h1><p>Sorunu, önerini veya hatalı olduğunu düşündüğün bir sonucu anlat.</p></div>
+        <form class="form-kart" data-bagli-degil>
+          <label class="alan">Adın<input id="ad" name="ad" autocomplete="name" required></label>
+          <label class="alan">E-posta adresin<input id="eposta" name="eposta" type="email" autocomplete="email" required></label>
+          <label class="alan">Konu<select id="konu" name="konu"><option>Genel soru</option><option>Hatalı sonuç bildirimi</option><option>İş birliği</option><option>Kişisel veri talebi</option></select></label>
+          <label class="alan">Mesajın<textarea id="mesaj" name="mesaj" required></textarea></label>
+          <button class="dugme" type="submit">Mesajı gönder</button>
+          <p class="form-not not" role="status" hidden>Mesajın gönderilmedi. İletişim formu henüz bir e-posta adresine bağlı değil.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt"></footer>
+</body>
+</html>

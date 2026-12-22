@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yüz Karşılaştırma | RealFrame</title>
+  <meta name="description" content="İki fotoğraftaki kişinin aynı olup olmadığını DeepFace ile karşılaştır.">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust" id="ust"></header>
+  <script src="js/ortak.js"></script>
+
+  <main id="icerik">
+    <section class="arac" data-arac="yuz-karsilastirma">
+      <h1>İki fotoğraftaki kişi aynı mı?</h1>
+      <p>Her alana tek kişinin göründüğü bir fotoğraf bırak. Yüzleri DeepFace ile karşılaştırıp benzerlik oranını gösterelim.</p>
+      <div class="karsilastir" id="yukle">
+        <div class="cift">
+          <div class="yukle" id="gorsel-1" data-yukleme data-baslik="Birinci fotoğraf"></div>
+          <div class="yukle" id="gorsel-2" data-yukleme data-baslik="İkinci fotoğraf"></div>
+        </div>
+        <div class="karsilastir-alt">
+          <label class="onay"><input type="checkbox" id="onay" data-onay> <span>Bu fotoğrafları kullanma hakkım var ve yüzlerin karşılaştırma için işlenmesini kabul ediyorum.</span></label>
+          <button class="dugme acik" type="button" data-baslat disabled>Yüzleri karşılaştır</button>
+          <div class="bilgi" role="status" data-durum hidden></div>
+          <p class="gizlilik">Bu sürümde fotoğrafların cihazından çıkmaz ve saklanmaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum" id="sonuc">
+      <div class="bolum-bas"><h2>Sonucun böyle görünecek</h2><p>İki fotoğraf yan yana durur, benzerlik oranı ve karar sınırı aynı ölçekte görünür.</p></div>
+      <div data-ornek="yuz-karsilastirma"></div>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt"></footer>
+  <script src="js/ornekler.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analiz.js"></script>
+</body>
+</html>
