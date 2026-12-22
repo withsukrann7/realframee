@@ -37,5 +37,5 @@ Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğun
 
 - **Logo ve el sıkışma görseli:** Proje sahibinden geldi. El görseli büyütülüp netleştirildi. **Kaynağı ve lisansı ticari kullanımdan önce doğrulanmalı.**
 - **Yüz görselleri:** Gerçek bir kişiye ait değildir. Google MediaPipe'ın standart yüz modelinden (Apache 2.0) bu proje için çizildi.
-- **Manzara görseli:** Bu proje için kodla üretildi.
+- **Manzara ve elma görselleri:** Bu proje için kodla üretildi.
 - **Yazı tipi:** Montserrat (SIL Open Font License, `fontlar/LISANS-Montserrat.txt`).

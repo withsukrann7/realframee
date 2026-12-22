@@ -225,6 +225,8 @@ details p{padding:0 40px 24px 0;color:var(--gri)}
 .form-not{margin-top:16px;font-size:15px}
 .sekmeler{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .sekmeler button{min-height:46px;padding:9px 22px;border:1px solid #bdb8ab;border-radius:99px;background:none;font-weight:600;font-size:15px;cursor:pointer}
+.koyu .sekmeler button{border-color:#6b6b71}
+.koyu .sekmeler [aria-selected=true]{background:#fff;border-color:#fff;color:#000}
 .sekmeler [aria-selected=true]{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
 
 /* Panel */

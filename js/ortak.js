@@ -2,8 +2,8 @@
 // menüye bir şey eklemek için yalnızca bu dosyayı değiştirmek yeter.
 
 const ARACLAR = [
-  ["deepfake-analizi.html", "Deepfake Analizi"],
   ["yapay-gorsel-analizi.html", "Yapay Zekâ Görsel Analizi"],
+  ["deepfake-analizi.html", "Deepfake Analizi"],
   ["yuz-karsilastirma.html", "Yüz Karşılaştırma"],
 ];
 const SAYFALAR = [

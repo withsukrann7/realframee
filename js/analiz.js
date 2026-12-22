@@ -49,8 +49,8 @@ function sonucCiz(kap, arac, veri) {
     window.print();
     document.body.classList.remove("rapor");
   });
-  // Ana sayfada yükleme alanı yok; düğme araç sayfasına götürür
-  if (!document.getElementById("yukle")) kap.querySelector("[data-yeni]").href = "deepfake-analizi.html";
+  // Ana sayfada yükleme alanı yok; düğme o aracın sayfasına götürür
+  if (!document.getElementById("yukle")) kap.querySelector("[data-yeni]").href = `${arac}-analizi.html`;
 }
 
 function analizCiz(kap, arac, veri) {
