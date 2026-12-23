@@ -10,7 +10,8 @@ from ortak import Bulgu, FotografHatasi, HazirDegil, Sonuc, yuzde_kutu
 MODEL_REPOSU = "ThinothW/DFDS-EfficientNet-B2-Deepfake-Detection-Engine"
 MODEL_DOSYASI = "pytorch_model.bin"
 GENEL_MODEL_REPOSU = "buildborderless/CommunityForensics-DeepfakeDet-ViT"
-INCE_AYARLI_MODEL = Path.home() / ".cache" / "realframe" / "gemini-detector"
+INCE_AYARLI_MODEL = Path(__file__).resolve().parents[1] / "modeller" / "gemini-detector"
+ONBELLEK_MODEL = Path.home() / ".cache" / "realframe" / "gemini-detector"
 MODEL_GUVEN_ESIGI = 0.90
 MIN_YUZ_BOYUTU = 50
 YUZ_KENAR_PAYI = 20
@@ -83,7 +84,12 @@ def _genel_modeli_yukle():
         raise HazirDegil from hata
 
     try:
-        model_kaynagi = str(INCE_AYARLI_MODEL) if (INCE_AYARLI_MODEL / "config.json").is_file() else GENEL_MODEL_REPOSU
+        if (INCE_AYARLI_MODEL / "config.json").is_file():
+            model_kaynagi = str(INCE_AYARLI_MODEL)
+        elif (ONBELLEK_MODEL / "config.json").is_file():
+            model_kaynagi = str(ONBELLEK_MODEL)
+        else:
+            model_kaynagi = GENEL_MODEL_REPOSU
         isleyici = AutoImageProcessor.from_pretrained(model_kaynagi)
         ag = AutoModelForImageClassification.from_pretrained(model_kaynagi)
     except Exception as hata:

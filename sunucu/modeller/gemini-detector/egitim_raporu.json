@@ -1,0 +1,18 @@
+{
+  "model": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+  "siniflar": {
+    "gercek": 0,
+    "ai_uretilmis": 1
+  },
+  "dogrulama_esigi": 0.5,
+  "egitim_ornegi": 27,
+  "dogrulama_ornegi": 6,
+  "test_sonucu": {
+    "esik": 0.5,
+    "dogruluk": 0.8571,
+    "gercekleri_dogru_bulma": 1.0,
+    "ai_gorselleri_dogru_bulma": 0.75,
+    "ornek_sayisi": 7
+  },
+  "not": "Test kümesi eğitim ve eşik seçiminde kullanılmadı."
+}

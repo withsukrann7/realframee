@@ -26,6 +26,6 @@ Veri hazır olunca proje kökünde çalıştır:
 python3.11 sunucu/egit_genel_model.py
 ```
 
-Script genel AI-görsel modelini `train` klasörüyle ince ayarlar, `validation` ile erken durdurma ve karar eşiğini seçer, `test` ile son ölçümü yapar. İnce ayarlı model `~/.cache/realframe/gemini-detector` konumuna kaydedilir. Sonraki sunucu başlangıcında bu model kullanılır; sayfa tasarımı değişmez.
+Script genel AI-görsel modelini `train` klasörüyle ince ayarlar, `validation` ile erken durdurma ve karar eşiğini seçer, `test` ile son ölçümü yapar. İnce ayarlı model `sunucu/modeller/gemini-detector` konumuna kaydedilir. Bu klasör GitHub'a gönderildiğinde ekipteki herkes aynı modeli kullanır; eğitim fotoğrafları gönderilmez.
 
 Veri klasörlerine gerçek kişilerin fotoğraflarını eklerken kullanım iznini ve saklama amacını gözet.

@@ -16,7 +16,7 @@ from transformers import AutoImageProcessor, AutoModelForImageClassification
 MODEL_REPOSU = "buildborderless/CommunityForensics-DeepfakeDet-ViT"
 PROJE = Path(__file__).resolve().parent
 VERI = PROJE / "egitim_verisi"
-CIKTI = Path.home() / ".cache" / "realframe" / "gemini-detector"
+CIKTI = PROJE / "modeller" / "gemini-detector"
 UZANTILAR = {".jpg", ".jpeg", ".png", ".webp"}
 ETIKET = {"gercek": 0, "ai_uretilmis": 1}
 TOHUM = 42
