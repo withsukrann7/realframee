@@ -69,7 +69,7 @@ function analizCiz(kap, arac, veri) {
             .join("")}
         </div>
         <div class="gorsel-alt">
-          <span>${veri.sonuclar.length > 1 ? "Sonucunu görmek için bir yüze dokun." : "Renkli yerler şüpheli bölgeleri gösterir."}</span>
+          <span>${veri.sonuclar.length > 1 ? "Sonucunu görmek için bir yüze dokun." : veri.isiHaritasi ? "Renkli yerler şüpheli bölgeleri gösterir." : ""}</span>
           ${veri.isiHaritasi ? '<label class="anahtar"><input type="checkbox" checked> Isı haritası</label>' : ""}
         </div>
       </div>
@@ -90,7 +90,7 @@ function analizCiz(kap, arac, veri) {
       <p class="oran"><b>%${Math.round(s.skor)}</b> ${yazi.oran}</p>
       ${olcek(s.skor, [SINIR_BELIRSIZ, SINIR_SAHTE], ["gercek", "altin", "sahte"], yazi.uclar)}
       <p class="aciklama">${temiz(s.aciklama)}</p>
-      <ul class="bolgeler">${s.bolgeler.map(([ad, seviye]) => `<li>${temiz(ad)} <b>${temiz(seviye)} şüphe</b></li>`).join("")}</ul>`;
+      <ul class="bolgeler">${(s.bolgeler || []).map(([ad, seviye]) => `<li>${temiz(ad)} <b>${temiz(seviye)} şüphe</b></li>`).join("")}</ul>`;
   };
   kap.querySelectorAll(".yuz").forEach((d) => d.addEventListener("click", () => sec(+d.dataset.sira)));
   kap.querySelector(".anahtar input")?.addEventListener("change", (olay) =>
@@ -206,7 +206,9 @@ if (arac) {
       durum.innerHTML =
         hata.kod === "bagli-degil"
           ? '<b>Analiz henüz yapılamıyor</b>Fotoğrafın hazır, ama analiz motoru siteye daha bağlanmadı. <a href="#sonuc">Örnek sonucu gör</a>'
-          : "<b>Analiz tamamlanamadı</b>Sunucuya ulaşılamadı. Biraz sonra yeniden dene.";
+          : hata.kod === "fotograf"
+            ? `<b>Bu fotoğraf analiz edilemedi</b>${temiz(hata.message)}`
+            : "<b>Analiz tamamlanamadı</b>Sunucuda bir sorun oldu veya sunucuya ulaşılamadı. Biraz sonra yeniden dene.";
       durum.hidden = false;
     }
     baslat.textContent = yazi;

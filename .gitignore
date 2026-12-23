@@ -1,0 +1,10 @@
+# Python'un kendi oluşturduğu dosyalar
+.venv/
+__pycache__/
+
+# Model dosyaları GitHub için çok büyük
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.h5

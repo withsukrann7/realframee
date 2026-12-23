@@ -1,6 +1,6 @@
 # RealFrame
 
-Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğunu incelemek için hazırlanan site. Bu sürümde **tasarım ve sayfalar hazır, analiz motoru henüz bağlı değil.**
+Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğunu incelemek için hazırlanan site. Bu sürümde **tasarım, sayfalar ve sunucu hazır; analiz modelleri henüz eklenmedi.**
 
 ## Siteyi açmak
 
@@ -8,6 +8,26 @@ Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğun
 2. Klasörü aç, `index.html` dosyasına çift tıkla. Kurulum gerekmez.
 
 İstersen VS Code'a **Live Server** eklentisini kur ve `index.html` üzerinde sağ tıklayıp **Open with Live Server** seç. Dosyayı her kaydettiğinde sayfa kendiliğinden yenilenir.
+
+## Sunucuyla açmak (analiz için)
+
+Python 3.11 veya üstü gerekir. Proje klasöründe, VS Code terminalinde:
+
+```
+python -m pip install -r sunucu/gereksinimler.txt
+python sunucu/ana.py
+```
+
+Mac'te `python` yerine `python3` yaz. Sonra tarayıcıda `http://localhost:8000` adresini aç. Fotoğraflar diske kaydedilmez.
+
+| Dosya | Görevi |
+| --- | --- |
+| `sunucu/ana.py` | Siteyi açar, fotoğrafı alıp kontrol eder, doğru araca gönderir |
+| `sunucu/araclar/deepfake.py` | **Deepfake modeli buraya eklenecek**, kurallar dosyanın başında |
+| `sunucu/araclar/yapay_gorsel.py` | Yapay görsel modeli buraya eklenecek |
+| `sunucu/ortak.py` | İki aracın ortak sonuç biçimi |
+
+Modelin yeni bir kütüphaneye ihtiyacı olursa `sunucu/gereksinimler.txt` dosyasına ekle. Büyük model dosyalarını GitHub'a koyma.
 
 ## Neyi nerede değiştiririm?
 
@@ -33,7 +53,7 @@ Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğun
 
 ## Henüz çalışmayanlar
 
-- **Analiz:** Fotoğraf seçilip önizlenir, ama sonuç üretilmez. Ekrandaki sonuçlar "Örnek sonuç" etiketi taşır ve gerçek ölçüm değildir.
+- **Analiz:** Sunucu hazır, modeller henüz eklenmedi. Fotoğraf seçilip önizlenir, ama sonuç üretilmez. Ekrandaki sonuçlar "Örnek sonuç" etiketi taşır ve gerçek ölçüm değildir.
 - **Giriş, kayıt, iletişim formu ve panel:** Yalnızca tasarımdır, hiçbir bilgi gönderilmez veya saklanmaz.
 - **Yasal metinler:** Köşeli parantezli yerler doldurulmalı, metinler bir hukukçuya gösterilmelidir.
 
