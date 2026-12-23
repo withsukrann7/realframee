@@ -22,10 +22,14 @@ Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğun
 
 ## Sayfalar
 
-- **Araçlar:** `deepfake-analizi`, `yapay-gorsel-analizi`, `yuz-karsilastirma`
+- **Araçlar:** `yapay-gorsel-analizi`, `deepfake-analizi`
 - **Bilgi:** `index`, `deepfake-nedir`, `nasil-calisir`, `hakkimizda`, `iletisim`
 - **Hesap:** `giris`, `panel`
 - **Yasal (taslak):** `gizlilik`, `kvkk`, `kosullar`
+
+## Yapay görsel dedektörü
+
+`kaggle/01_deneme_yapay_gorsel.ipynb` dosyası Kaggle'da çalıştırılır. 1.000 fotoğrafla bütün eğitim adımlarını dener ve süreyi ölçer. Kullandığı veri setleri (OpenFake, Community Forensics) **ticari kullanıma izin vermez**; buradan çıkan karar katmanı yalnızca ödev içindir.
 
 ## Henüz çalışmayanlar
 
