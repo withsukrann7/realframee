@@ -5,3 +5,7 @@ pillow
 numpy
 torch
 timm==1.0.32
+torchvision
+huggingface_hub
+retina-face[pytorch]
+transformers>=5.4.0

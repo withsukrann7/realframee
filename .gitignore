@@ -8,3 +8,4 @@ __pycache__/
 *.pth
 *.onnx
 *.h5
+sunucu/egitim_verisi/
