@@ -27,7 +27,7 @@
       <dl class="serit">
         <div><dt>2 araç</dt><dd>Yapay görsel analizi ve deepfake analizi</dd></div>
         <div><dt>Her tür fotoğraf</dt><dd>İnsan, manzara veya ürün yükleyebilirsin</dd></div>
-        <div><dt>Isı haritası</dt><dd>Şüpheli bölgeler fotoğrafın üzerinde görünür</dd></div>
+        <div><dt>3 olası karar</dt><dd>Gerçek, belirsiz veya yapay</dd></div>
         <div><dt>JPG, PNG, WEBP</dt><dd>En fazla 10 MB büyüklüğünde fotoğraf</dd></div>
       </dl>
     </section>
@@ -53,7 +53,7 @@
     <section class="bolum koyu" id="sonuc">
       <div class="bolum-bas">
         <h2>Sonuç yalnızca bir yüzde değil</h2>
-        <p>Kararı, nedenini ve şüpheli bölgeleri aynı ekranda görürsün.</p>
+        <p>Kararı, olasılığı ve bunun ne anlama geldiğini aynı ekranda görürsün.</p>
       </div>
       <div class="sekmeler" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="ornek-yapay">Yapay zekâ görseli</button><button type="button" role="tab" aria-selected="false" aria-controls="ornek-deepfake">Deepfake</button></div>
       <div id="ornek-yapay" data-ornek="yapay-gorsel"></div>
@@ -65,7 +65,7 @@
       <ol class="adimlar">
         <li><img src="gorsel/adim-yukle.webp" width="960" height="720" alt="Yüklenen fotoğraftaki elma" loading="lazy"><h3>1. Fotoğrafı yükle</h3><p>Dosyayı sürükle veya cihazından seç.</p></li>
         <li><img src="gorsel/adim-incele.webp" width="960" height="720" alt="Üzerinde inceleme çizgileri olan elma" loading="lazy"><h3>2. İzler aransın</h3><p>Işık, doku ve kenarlar incelenir.</p></li>
-        <li><img src="gorsel/adim-sonuc.webp" width="960" height="720" alt="Şüpheli bölgeleri renklendirilmiş elma" loading="lazy"><h3>3. Sonucu incele</h3><p>Kararı, olasılığı ve şüpheli bölgeleri gör.</p></li>
+        <li><img src="gorsel/adim-sonuc.webp" width="960" height="720" alt="Şüpheli bölgeleri renklendirilmiş elma" loading="lazy"><h3>3. Sonucu incele</h3><p>Kararı ve olasılığı gör.</p></li>
       </ol>
     </section>
 
@@ -84,7 +84,7 @@
       <div>
         <details open><summary>Sonuç kesin mi?</summary><p>Hayır. Sonuç bir olasılıktır ve yanılabilir. Önemli bir karar vermeden önce fotoğrafın kaynağını da araştır.</p></details>
         <details><summary>Deepfake ile yapay görsel arasındaki fark ne?</summary><p>Deepfake'te gerçek bir kişinin yüzü değiştirilir veya taklit edilir. Yapay görselde ise fotoğrafın tamamı bilgisayar tarafından üretilmiş olabilir.</p></details>
-        <details><summary>Fotoğrafım saklanıyor mu?</summary><p>Şu anki sürümde fotoğraf cihazından hiç çıkmaz, yalnızca tarayıcında gösterilir. Analiz motoru bağlandığında bu bilgi güncellenecek.</p></details>
+        <details><summary>Fotoğrafım saklanıyor mu?</summary><p>Hayır. Fotoğraf yalnızca analiz için sunucuya gönderilir, analiz bitince silinir.</p></details>
         <details><summary>Fotoğrafta yüz olmak zorunda mı?</summary><p>Yapay Zekâ Görsel Analizi için hayır; manzara, ürün veya çizim de yükleyebilirsin. Deepfake Analizi ise yüz üzerinden çalışır.</p></details>
         <details><summary>Fotoğrafta birden fazla kişi varsa ne olur?</summary><p>Her yüz ayrı işaretlenir ve ayrı sonuç alır. Birinin sonucu diğerini etkilemez.</p></details>
         <details><summary>Video analiz edebilir miyim?</summary><p>Hayır, şimdilik yalnızca fotoğraf yükleyebilirsin.</p></details>

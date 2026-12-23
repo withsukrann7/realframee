@@ -6,6 +6,7 @@ Sonra tarayıcıda: http://localhost:8000
 
 import base64
 import io
+import threading
 from pathlib import Path
 
 import uvicorn
@@ -31,7 +32,11 @@ def fotografi_ac(ham: bytes) -> Image.Image:
         if foto.width * foto.height > EN_BUYUK_PIKSEL:
             raise HTTPException(413, "Bu fotoğrafın boyutları çok büyük. Daha küçük bir fotoğraf seç.")
         # Telefonların yan kaydettiği fotoğrafları düzelt
-        return ImageOps.exif_transpose(foto).convert("RGB")
+        foto = ImageOps.exif_transpose(foto)
+        if foto.mode in ("RGBA", "LA", "P"):  # saydam yerleri beyaz yap
+            foto = foto.convert("RGBA")
+            foto = Image.alpha_composite(Image.new("RGBA", foto.size, "white"), foto)
+        return foto.convert("RGB")
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
         raise HTTPException(422, "Bu fotoğraf okunamadı. JPG, PNG veya WEBP bir fotoğraf seç.")
 
@@ -87,5 +92,18 @@ def sayfa_ac(sayfa: str):
     return FileResponse(dosya)
 
 
+def modeli_hazirla():
+    print("Yapay görsel modeli yükleniyor. İlk seferde yaklaşık 2,7 GB indirilir.", flush=True)
+    try:
+        yapay_gorsel.yukle()
+        print("Yapay görsel modeli hazır.", flush=True)
+    except HazirDegil:
+        print("Yapay görsel modeli için gereken kütüphaneler eksik: python -m pip install -r sunucu/gereksinimler.txt", flush=True)
+    except Exception as hata:
+        print("Yapay görsel modeli yüklenemedi:", hata, flush=True)
+
+
 if __name__ == "__main__":
+    # Site hemen açılsın diye model arka planda yüklenir
+    threading.Thread(target=modeli_hazirla, daemon=True).start()
     uvicorn.run(app, host="127.0.0.1", port=8000)

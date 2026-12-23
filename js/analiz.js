@@ -80,6 +80,7 @@ function analizCiz(kap, arac, veri) {
       </div>
     </div>`;
 
+  // Model hiçbir zaman tam emin olamaz; bu yüzden %0 ve %100 gösterilmez
   const sec = (sira) => {
     const s = veri.sonuclar[sira];
     const karar = kararBul(s.skor);
@@ -87,7 +88,7 @@ function analizCiz(kap, arac, veri) {
     kap.querySelector("[data-detay]").innerHTML = `
       <p>${temiz(s.ad)}</p>
       <p class="karar ${karar}">${yazi[karar]}</p>
-      <p class="oran"><b>%${Math.round(s.skor)}</b> ${yazi.oran}</p>
+      <p class="oran"><b>%${Math.min(99, Math.max(1, Math.round(s.skor)))}</b> ${yazi.oran}</p>
       ${olcek(s.skor, [SINIR_BELIRSIZ, SINIR_SAHTE], ["gercek", "altin", "sahte"], yazi.uclar)}
       <p class="aciklama">${temiz(s.aciklama)}</p>
       <ul class="bolgeler">${(s.bolgeler || []).map(([ad, seviye]) => `<li>${temiz(ad)} <b>${temiz(seviye)} şüphe</b></li>`).join("")}</ul>`;
@@ -207,7 +208,7 @@ if (arac) {
         hata.kod === "bagli-degil"
           ? '<b>Analiz henüz yapılamıyor</b>Fotoğrafın hazır, ama analiz motoru siteye daha bağlanmadı. <a href="#sonuc">Örnek sonucu gör</a>'
           : hata.kod === "fotograf"
-            ? `<b>Bu fotoğraf analiz edilemedi</b>${temiz(hata.message)}`
+            ? `<b>Analiz yapılamadı</b>${temiz(hata.message)}`
             : "<b>Analiz tamamlanamadı</b>Sunucuda bir sorun oldu veya sunucuya ulaşılamadı. Biraz sonra yeniden dene.";
       durum.hidden = false;
     }

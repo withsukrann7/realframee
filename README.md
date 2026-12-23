@@ -1,6 +1,6 @@
 # RealFrame
 
-Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğunu incelemek için hazırlanan site. Bu sürümde **tasarım, sayfalar ve sunucu hazır; analiz modelleri henüz eklenmedi.**
+Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğunu incelemek için hazırlanan site. Bu sürümde **Yapay Zekâ Görsel Analizi çalışıyor, Deepfake Analizi henüz eklenmedi.**
 
 ## Siteyi açmak
 
@@ -18,13 +18,14 @@ python -m pip install -r sunucu/gereksinimler.txt
 python sunucu/ana.py
 ```
 
-Mac'te `python` yerine `python3` yaz. Sonra tarayıcıda `http://localhost:8000` adresini aç. Fotoğraflar diske kaydedilmez.
+Mac'te `python` yerine `python3` yaz. Sonra tarayıcıda `http://localhost:8000` adresini aç. İlk açılışta yaklaşık 2,7 GB'lık model indirilir; terminalde **"Yapay görsel modeli hazır"** yazınca analiz yapılabilir. Fotoğraflar saklanmaz.
 
 | Dosya | Görevi |
 | --- | --- |
 | `sunucu/ana.py` | Siteyi açar, fotoğrafı alıp kontrol eder, doğru araca gönderir |
 | `sunucu/araclar/deepfake.py` | **Deepfake modeli buraya eklenecek**, kurallar dosyanın başında |
-| `sunucu/araclar/yapay_gorsel.py` | Yapay görsel modeli buraya eklenecek |
+| `sunucu/araclar/yapay_gorsel.py` | Yapay görsel modeli |
+| `sunucu/araclar/yapay_gorsel_katmani.json` | Kaggle'da eğitilen karar katmanı (yalnızca ödev için) |
 | `sunucu/ortak.py` | İki aracın ortak sonuç biçimi |
 
 Modelin yeni bir kütüphaneye ihtiyacı olursa `sunucu/gereksinimler.txt` dosyasına ekle. Büyük model dosyalarını GitHub'a koyma.
@@ -49,11 +50,22 @@ Modelin yeni bir kütüphaneye ihtiyacı olursa `sunucu/gereksinimler.txt` dosya
 
 ## Yapay görsel dedektörü
 
-`kaggle/01_deneme_yapay_gorsel.ipynb` dosyası Kaggle'da çalıştırılır. 1.000 fotoğrafla bütün eğitim adımlarını dener ve süreyi ölçer. Kullandığı veri setleri (OpenFake, Community Forensics) **ticari kullanıma izin vermez**; buradan çıkan karar katmanı yalnızca ödev içindir.
+`kaggle/01_deneme_yapay_gorsel.ipynb` dosyası Kaggle'da çalıştırılır. 1.000 fotoğrafla bütün eğitim adımlarını dener ve süreyi ölçer. Denemenin sonucu (800 fotoğrafla eğitim, 200 fotoğrafla test):
+
+| | Normal | WhatsApp benzeri bozulmuş |
+| --- | --- | --- |
+| Dengeli doğruluk | %87,5 | %84 |
+| Gerçeğe "yapay" deme | %11 | %16 |
+| Yapayı kaçırma | %14 | %16 |
+
+Test küçük olduğu için bu sayılar birkaç puan oynayabilir. Yalnızca dosya boyutu ve türüyle de %82,5 çıktığından, başarının bir kısmı boyut farkından geliyor olabilir. Bu henüz ölçülmedi.
+
+Kullandığı veri setleri (OpenFake, Community Forensics) **ticari kullanıma izin vermez**; buradan çıkan karar katmanı yalnızca ödev içindir.
 
 ## Henüz çalışmayanlar
 
-- **Analiz:** Sunucu hazır, modeller henüz eklenmedi. Fotoğraf seçilip önizlenir, ama sonuç üretilmez. Ekrandaki sonuçlar "Örnek sonuç" etiketi taşır ve gerçek ölçüm değildir.
+- **Deepfake Analizi:** Fotoğraf seçilip önizlenir, ama model eklenmediği için sonuç üretilmez.
+- **Örnekler:** Ekrandaki sonuçlar "Örnek sonuç" etiketi taşır ve gerçek ölçüm değildir.
 - **Giriş, kayıt, iletişim formu ve panel:** Yalnızca tasarımdır, hiçbir bilgi gönderilmez veya saklanmaz.
 - **Yasal metinler:** Köşeli parantezli yerler doldurulmalı, metinler bir hukukçuya gösterilmelidir.
 
