@@ -11,14 +11,14 @@ Bir fotoğrafın gerçek mi, deepfake mi, yoksa yapay zekâ üretimi mi olduğun
 
 ## Sunucuyla açmak (analiz için)
 
-Python 3.11 veya üstü gerekir. Proje klasöründe, VS Code terminalinde:
+Python 3.10 veya üstü gerekir. Proje klasöründe, VS Code terminalinde:
 
 ```
 python -m pip install -r sunucu/gereksinimler.txt
 python sunucu/ana.py
 ```
 
-Mac'te `python` yerine `python3` yaz. Sonra tarayıcıda `http://localhost:8000` adresini aç. İlk açılışta yaklaşık 2,7 GB'lık model indirilir; terminalde **"Yapay görsel modeli hazır"** yazınca analiz yapılabilir. Fotoğraflar saklanmaz.
+Mac'te `python` yerine `python3` yaz. Sonra tarayıcıda `http://localhost:8000` adresini aç. İlk açılışta yaklaşık 1,3 GB veri indirilir ve diskte 640 MB yer kaplar; terminalde **"Yapay görsel modeli hazır"** yazınca analiz yapılabilir. Fotoğraflar saklanmaz.
 
 | Dosya | Görevi |
 | --- | --- |

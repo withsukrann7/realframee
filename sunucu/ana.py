@@ -93,7 +93,7 @@ def sayfa_ac(sayfa: str):
 
 
 def modeli_hazirla():
-    print("Yapay görsel modeli yükleniyor. İlk seferde yaklaşık 2,7 GB indirilir.", flush=True)
+    print("Yapay görsel modeli yükleniyor. İlk seferde yaklaşık 1,3 GB indirilir, diskte 640 MB yer kaplar.", flush=True)
     try:
         yapay_gorsel.yukle()
         print("Yapay görsel modeli hazır.", flush=True)

@@ -4,5 +4,4 @@ python-multipart
 pillow
 numpy
 torch
-open_clip_torch==4.3.0
 timm==1.0.32
