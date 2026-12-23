@@ -4,7 +4,6 @@
 const ARACLAR = [
   ["yapay-gorsel-analizi.html", "Yapay Zekâ Görsel Analizi"],
   ["deepfake-analizi.html", "Deepfake Analizi"],
-  ["yuz-karsilastirma.html", "Yüz Karşılaştırma"],
 ];
 const SAYFALAR = [
   ["deepfake-nedir.html", "Deepfake Nedir?"],

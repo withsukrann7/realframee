@@ -38,12 +38,4 @@ const ORNEKLER = {
       },
     ],
   },
-  "yuz-karsilastirma": {
-    ornek: true,
-    gorseller: ["gorsel/karsi-1.webp", "gorsel/karsi-2.webp"],
-    ayniKisi: true,
-    benzerlik: 87,
-    esik: 60,
-    aciklama: "Işık ve bakış açısı farklı olsa da yüzün ölçüleri birbirine çok yakın. Benzerlik oranı karar sınırının üzerinde.",
-  },
 };

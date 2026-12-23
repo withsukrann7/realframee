@@ -1,4 +1,4 @@
-// Fotoğraf yükleme alanı ve sonuç ekranı (üç araç da bunu kullanır)
+// Fotoğraf yükleme alanı ve sonuç ekranı (iki araç da bunu kullanır)
 
 const IZINLI_TURLER = ["image/jpeg", "image/png", "image/webp"];
 const EN_BUYUK_MB = 10;
@@ -41,8 +41,7 @@ const sonucAltligi = `
   <p class="kesin-degil">Sonuç bir olasılıktır, kesin kanıt değildir.</p>`;
 
 function sonucCiz(kap, arac, veri) {
-  if (arac === "yuz-karsilastirma") karsilastirmaCiz(kap, veri);
-  else analizCiz(kap, arac, veri);
+  analizCiz(kap, arac, veri);
 
   kap.querySelector("[data-rapor]").addEventListener("click", () => {
     document.body.classList.add("rapor");
@@ -98,23 +97,6 @@ function analizCiz(kap, arac, veri) {
     kap.querySelector(".isi").classList.toggle("kapali", !olay.target.checked)
   );
   sec(0);
-}
-
-function karsilastirmaCiz(kap, veri) {
-  kap.innerHTML = `
-    <div class="sonuc">
-      <div class="sonuc-gorsel"><div class="cift-gorsel">
-        ${veri.gorseller.map((g, i) => `<img src="${temiz(g)}" alt="Karşılaştırılan ${i + 1}. fotoğraf">`).join("")}
-      </div></div>
-      <div class="sonuc-metin">
-        ${ornekEtiketi(veri)}
-        <p class="karar ${veri.ayniKisi ? "gercek" : "sahte"}">${veri.ayniKisi ? "Aynı kişi olabilir" : "Farklı kişiler olabilir"}</p>
-        <p class="oran"><b>%${Math.round(veri.benzerlik)}</b> benzerlik</p>
-        ${olcek(veri.benzerlik, [+veri.esik], ["sahte", "gercek"], ["Farklı kişi", "Aynı kişi"])}
-        <p class="aciklama">${temiz(veri.aciklama)}</p>
-        ${sonucAltligi}
-      </div>
-    </div>`;
 }
 
 /* ---------- Yükleme alanı ---------- */
@@ -198,10 +180,9 @@ if (arac) {
   const alanlar = [...arac.querySelectorAll("[data-yukleme]")];
   const dosyalar = alanlar.map(() => null);
   const baslat = arac.querySelector("[data-baslat]");
-  const onay = arac.querySelector("[data-onay]");
   const durum = arac.querySelector("[data-durum]");
   const guncelle = () => {
-    baslat.disabled = dosyalar.some((d) => !d) || (onay && !onay.checked);
+    baslat.disabled = dosyalar.some((d) => !d);
     durum.hidden = true;
   };
   alanlar.forEach((kap, i) =>
@@ -210,7 +191,6 @@ if (arac) {
       guncelle();
     })
   );
-  onay?.addEventListener("change", guncelle);
 
   baslat.addEventListener("click", async () => {
     const yazi = baslat.textContent;

@@ -1,10 +1,10 @@
 // ANALİZ BAĞLANTISI
-// Siteyi analiz motoruna (Python + DeepFace vb.) bağlayacağımız tek yer burası.
+// Siteyi analiz motoruna (Python) bağlayacağımız tek yer burası.
 // Şu an motor yok; bu yüzden fonksiyon "bağlı değil" hatası verir ve site
 // kullanıcıya uydurma bir sonuç göstermez.
 //
-// arac     : "deepfake" | "yapay-gorsel" | "yuz-karsilastirma"
-// dosyalar : kullanıcının seçtiği fotoğraf(lar)
+// arac     : "deepfake" | "yapay-gorsel"
+// dosyalar : kullanıcının seçtiği fotoğraf
 // Dönmesi gereken veri: js/ornekler.js dosyasındaki örneklerle aynı biçimde olmalı.
 //
 // Motor hazır olunca SUNUCU adresini yazmak yeterli olacak, örneğin:

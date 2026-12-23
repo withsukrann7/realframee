@@ -95,7 +95,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .ikili figure{margin:0}
 .ikili img{border-radius:28px;aspect-ratio:6/7;object-fit:cover;width:100%}
 figcaption{margin-top:10px;font-size:15px;color:var(--gri)}
-.kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .kart{display:flex;flex-direction:column;background:#fff;border-radius:var(--kose);padding:32px 30px 28px;text-decoration:none;transition:background .15s}
 a.kart:hover{background:var(--krem-koyu)}
 .kart h3{padding-bottom:16px;border-bottom:1px solid var(--cizgi)}
@@ -151,12 +151,6 @@ details p{padding:0 40px 24px 0;color:var(--gri)}
 .bilgi{margin-top:16px;padding:18px 20px;border-radius:12px;background:#221c0e;border:1px solid #5c4820;color:#f4e6c6;font-size:15px}
 .bilgi b{display:block;margin-bottom:4px;color:#fff;font-size:16px}
 .bilgi a{font-weight:600}
-.karsilastir{margin-top:40px}
-.karsilastir .cift{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.karsilastir-alt{max-width:620px;margin:28px auto 0}
-.karsilastir-alt .dugme{width:100%}
-.onay{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;font-size:15px;color:#dcdcdf;cursor:pointer}
-.onay input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--altin)}
 
 /* Sonuç ekranı */
 .sonuc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fff;color:var(--murekkep);border-radius:22px;overflow:hidden}
@@ -190,8 +184,6 @@ details p{padding:0 40px 24px 0;color:var(--gri)}
 .sonuc .dugmeler{margin-top:26px}
 .sonuc .dugme{min-height:48px;padding:10px 24px;font-size:15px}
 .kesin-degil{margin-top:18px;font-size:14px;line-height:1.5;color:var(--gri)}
-.cift-gorsel{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:100%;align-items:center}
-.cift-gorsel img{width:100%;aspect-ratio:5/6;object-fit:contain}
 
 /* İçerik sayfaları */
 .sayfa-bas{background:#000;color:#fff;padding:clamp(52px,6vw,88px) var(--kenar)}
@@ -272,7 +264,7 @@ td b{font-weight:600}
   .giris-metin p{margin:18px 0 28px;font-size:17px}
   .serit{margin-top:40px;gap:26px 18px}
   .serit dt{font-size:17px}
-  .kartlar,.adimlar,.turler,.karsilastir .cift{grid-template-columns:minmax(0,1fr)}
+  .kartlar,.adimlar,.turler{grid-template-columns:minmax(0,1fr)}
   .sayfa-bas.gorselli{grid-template-columns:minmax(0,1fr);gap:20px}
   .sayfa-bas.gorselli img{max-width:300px;justify-self:center}
   .ikili{gap:12px}.ikili img{border-radius:18px}
