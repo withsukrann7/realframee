@@ -201,6 +201,7 @@ if (arac) {
       const veri = await analizEt(arac.dataset.arac, dosyalar);
       const bolum = document.getElementById("sonuc");
       bolum.querySelector("h2").textContent = "Analiz sonucu";
+      bolum.querySelector(".bolum-bas p")?.remove(); // örneğe ait açıklama
       sonucCiz(bolum.querySelector("[data-ornek]"), arac.dataset.arac, veri);
       bolum.scrollIntoView();
     } catch (hata) {
