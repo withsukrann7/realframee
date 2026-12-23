@@ -18,6 +18,24 @@
       <div><h1>Deepfake nedir?</h1><p>Bir kişinin yüzünün, sesinin veya hareketlerinin yapay zekâ ile taklit edilmesidir. Kişi hiç söylemediği bir şeyi söylüyor, hiç gitmediği bir yerde duruyor gibi gösterilebilir.</p></div>
       <img src="gorsel/yuz-dijital.webp" width="960" height="1120" alt="Dijital çizgilerden oluşan yüz">
     </section>
+    <script>
+      (() => {
+        const yuz = document.querySelector('.sayfa-bas.gorselli img');
+        if (!yuz || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        const bolum = yuz.closest('.sayfa-bas');
+        bolum.addEventListener('pointermove', (event) => {
+          const kutu = yuz.getBoundingClientRect();
+          const x = Math.max(-1, Math.min(1, (event.clientX - kutu.left) / kutu.width * 2 - 1));
+          const y = Math.max(-1, Math.min(1, (event.clientY - kutu.top) / kutu.height * 2 - 1));
+          yuz.style.setProperty('--yuz-y', `${x * 13}deg`);
+          yuz.style.setProperty('--yuz-x', `${-y * 10}deg`);
+        });
+        bolum.addEventListener('pointerleave', () => {
+          yuz.style.setProperty('--yuz-x', '0deg');
+          yuz.style.setProperty('--yuz-y', '0deg');
+        });
+      })();
+    </script>
     <section class="bolum">
       <div class="bolum-bas"><h2>En sık görülen dört tür</h2></div>
       <div class="turler">

@@ -189,7 +189,7 @@ details p{padding:0 40px 24px 0;color:var(--gri)}
 .sayfa-bas{background:#000;color:#fff;padding:clamp(52px,6vw,88px) var(--kenar)}
 .sayfa-bas p{margin-top:20px;max-width:640px;font-size:19px;color:#dcdcdf}
 .sayfa-bas.gorselli{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:36px}
-.sayfa-bas.gorselli img{width:100%;max-width:470px;justify-self:end}
+.sayfa-bas.gorselli img{width:100%;max-width:470px;justify-self:end;transform:perspective(900px) rotateX(var(--yuz-x,0deg)) rotateY(var(--yuz-y,0deg));transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out}
 .turler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .turler .kart p{margin-top:16px}
 .yanyana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
