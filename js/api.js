@@ -1,14 +1,10 @@
 // ANALİZ BAĞLANTISI
-// Siteyi sunucuya (sunucu/ana.py) bağlayan tek yer burası.
-//
-// Site http://localhost:8000 adresinden açılınca fotoğraf sunucuya gider.
-// index.html çift tıklanarak açılırsa sunucu yoktur; site bunu söyler ve
-// kullanıcıya uydurma bir sonuç göstermez.
+// Fotoğrafı sunucuya (sunucu/ana.py) gönderir. Sunucu adresi js/ortak.js dosyasında.
+// Sunucu yoksa site bunu söyler, kullanıcıya uydurma bir sonuç göstermez.
 //
 // arac     : "deepfake" | "yapay-gorsel"
 // dosyalar : kullanıcının seçtiği fotoğraf
 // Dönen veri js/ornekler.js dosyasındaki örneklerle aynı biçimdedir.
-const SUNUCU = location.port === "8000" ? location.origin : "";
 
 function analizHatasi(kod, mesaj) {
   const hata = new Error(mesaj);

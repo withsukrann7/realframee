@@ -10,13 +10,15 @@ import threading
 from pathlib import Path
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import Cookie, FastAPI, HTTPException, UploadFile
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 
 from araclar import deepfake, yapay_gorsel
 from ortak import FotografHatasi, HazirDegil
+from uyelik import analizi_kaydet, yollar
 
 SITE = Path(__file__).resolve().parent.parent
 EN_BUYUK_MB = 10
@@ -24,6 +26,8 @@ EN_BUYUK_PIKSEL = 50_000_000
 ARACLAR = {"deepfake": deepfake.analiz_et, "yapay-gorsel": yapay_gorsel.analiz_et}
 
 app = FastAPI(title="RealFrame")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+app.include_router(yollar)
 
 
 def fotografi_ac(ham: bytes) -> Image.Image:
@@ -51,7 +55,7 @@ def adrese_cevir(gorsel: Image.Image, bicim: str) -> str:
 
 
 @app.post("/analiz/{arac}")
-def analiz(arac: str, gorsel: UploadFile):
+def analiz(arac: str, gorsel: UploadFile, realframe_oturum: str | None = Cookie(None)):
     if arac not in ARACLAR:
         raise HTTPException(404, "Böyle bir araç yok.")
     ham = gorsel.file.read(EN_BUYUK_MB * 1024 * 1024 + 1)
@@ -64,6 +68,9 @@ def analiz(arac: str, gorsel: UploadFile):
         raise HTTPException(501, "Bu aracın modeli henüz eklenmedi.")
     except FotografHatasi as hata:
         raise HTTPException(422, str(hata))
+
+    # Birden fazla yüz varsa geçmişe en şüpheli olanın skoru yazılır
+    analizi_kaydet(realframe_oturum, gorsel.filename or "fotoğraf", arac, max(b.skor for b in sonuc.sonuclar))
 
     yanit = {
         "gorsel": adrese_cevir(foto, "JPEG"),

@@ -17,18 +17,19 @@
     <section class="arac">
       <div class="arac-duzen">
         <div><h1>Bize yaz</h1><p>Sorunu, önerini veya hatalı olduğunu düşündüğün bir sonucu anlat.</p></div>
-        <form class="form-kart" data-bagli-degil>
+        <form id="iletisim-formu" class="form-kart">
           <label class="alan">Adın<input id="ad" name="ad" autocomplete="name" required></label>
           <label class="alan">E-posta adresin<input id="eposta" name="eposta" type="email" autocomplete="email" required></label>
           <label class="alan">Konu<select id="konu" name="konu"><option>Genel soru</option><option>Hatalı sonuç bildirimi</option><option>İş birliği</option><option>Kişisel veri talebi</option></select></label>
           <label class="alan">Mesajın<textarea id="mesaj" name="mesaj" required></textarea></label>
           <button class="dugme" type="submit">Mesajı gönder</button>
-          <p class="form-not not" role="status" hidden>Mesajın gönderilmedi. İletişim formu henüz bir e-posta adresine bağlı değil.</p>
+          <p class="form-not not" role="status" hidden></p>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="alt" id="alt"></footer>
+  <script src="js/uyelik.js"></script>
 </body>
 </html>

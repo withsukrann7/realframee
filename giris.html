@@ -16,22 +16,21 @@
   <main id="icerik">
     <section class="arac">
       <div class="arac-duzen">
-        <div><h1>Analizlerin tek yerde dursun</h1><p>Hesabınla geçmiş sonuçlarına ve raporlarına dönebilirsin. Fotoğraf analiz etmek için üye olman gerekmez.</p>
-          <p style="margin-top:28px"><a href="panel.html">Örnek kullanıcı panelini gör</a></p></div>
+        <div><h1>Analizlerin tek yerde dursun</h1><p>Hesabınla geçmiş sonuçlarına dönebilirsin. Fotoğraf analiz etmek için üye olman gerekmez.</p></div>
         <div class="form-kart">
           <div class="sekmeler" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="giris-formu">Giriş yap</button><button type="button" role="tab" aria-selected="false" aria-controls="kayit-formu">Kayıt ol</button></div>
-          <form id="giris-formu" data-bagli-degil>
-            <label class="alan">E-posta<input id="giris-eposta" type="email" autocomplete="email" required></label>
-            <label class="alan">Şifre<input id="giris-sifre" type="password" autocomplete="current-password" required></label>
+          <form id="giris-formu">
+            <label class="alan">E-posta<input id="giris-eposta" name="eposta" type="email" autocomplete="email" required></label>
+            <label class="alan">Şifre<input id="giris-sifre" name="sifre" type="password" autocomplete="current-password" required></label>
             <button class="dugme" type="submit">Giriş yap</button>
-            <p class="form-not not" role="status" hidden>Üyelik sistemi henüz açılmadı. Yazdığın bilgiler gönderilmedi ve saklanmadı.</p>
+            <p class="form-not not" role="status" hidden></p>
           </form>
-          <form id="kayit-formu" data-bagli-degil hidden>
-            <label class="alan">Ad soyad<input id="kayit-ad" autocomplete="name" required></label>
-            <label class="alan">E-posta<input id="kayit-eposta" type="email" autocomplete="email" required></label>
-            <label class="alan">Şifre (en az 8 karakter)<input id="kayit-sifre" type="password" autocomplete="new-password" minlength="8" required></label>
+          <form id="kayit-formu" hidden>
+            <label class="alan">Ad soyad<input id="kayit-ad" name="ad" autocomplete="name" required></label>
+            <label class="alan">E-posta<input id="kayit-eposta" name="eposta" type="email" autocomplete="email" required></label>
+            <label class="alan">Şifre (en az 8 karakter)<input id="kayit-sifre" name="sifre" type="password" autocomplete="new-password" minlength="8" required></label>
             <button class="dugme" type="submit">Kayıt ol</button>
-            <p class="form-not not" role="status" hidden>Üyelik sistemi henüz açılmadı. Yazdığın bilgiler gönderilmedi ve saklanmadı.</p>
+            <p class="form-not not" role="status" hidden></p>
           </form>
         </div>
       </div>
@@ -39,5 +38,6 @@
   </main>
 
   <footer class="alt" id="alt"></footer>
+  <script src="js/uyelik.js"></script>
 </body>
 </html>

@@ -15,6 +15,9 @@ const KARARLAR = {
 
 const kararBul = (skor) => (skor < SINIR_BELIRSIZ ? "gercek" : skor < SINIR_SAHTE ? "belirsiz" : "sahte");
 
+// Model hiçbir zaman tam emin olamaz; bu yüzden %0 ve %100 gösterilmez
+const yuzdeYaz = (skor) => Math.min(99, Math.max(1, Math.round(skor)));
+
 // Dışarıdan gelen yazıları HTML içine güvenle koymak için
 const temiz = (yazi) =>
   String(yazi).replace(/[&<>"']/g, (h) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[h]));
@@ -80,7 +83,6 @@ function analizCiz(kap, arac, veri) {
       </div>
     </div>`;
 
-  // Model hiçbir zaman tam emin olamaz; bu yüzden %0 ve %100 gösterilmez
   const sec = (sira) => {
     const s = veri.sonuclar[sira];
     const karar = kararBul(s.skor);
@@ -88,7 +90,7 @@ function analizCiz(kap, arac, veri) {
     kap.querySelector("[data-detay]").innerHTML = `
       <p>${temiz(s.ad)}</p>
       <p class="karar ${karar}">${yazi[karar]}</p>
-      <p class="oran"><b>%${Math.min(99, Math.max(1, Math.round(s.skor)))}</b> ${yazi.oran}</p>
+      <p class="oran"><b>%${yuzdeYaz(s.skor)}</b> ${yazi.oran}</p>
       ${olcek(s.skor, [SINIR_BELIRSIZ, SINIR_SAHTE], ["gercek", "altin", "sahte"], yazi.uclar)}
       <p class="aciklama">${temiz(s.aciklama)}</p>
       <ul class="bolgeler">${(s.bolgeler || []).map(([ad, seviye]) => `<li>${temiz(ad)} <b>${temiz(seviye)} şüphe</b></li>`).join("")}</ul>`;

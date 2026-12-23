@@ -17,6 +17,28 @@ const YASAL = [
   ["kosullar.html", "Kullanım Koşulları"],
 ];
 
+// Site http://localhost:8000 adresinden açılınca sunucu (sunucu/ana.py) kullanılır.
+// index.html çift tıklanarak açılırsa sunucu yoktur.
+const SUNUCU = location.port === "8000" ? location.origin : "";
+
+// Sunucuya istek gönderir. Sorun olursa kullanıcıya gösterilebilecek bir mesajla hata verir.
+async function istek(yontem, yol, bilgi) {
+  if (!SUNUCU) throw new Error("Bu bölüm için siteyi sunucuyla açmalısın: python sunucu/ana.py, sonra http://localhost:8000");
+  let yanit;
+  try {
+    yanit = await fetch(SUNUCU + yol, {
+      method: yontem,
+      headers: bilgi ? { "Content-Type": "application/json" } : {},
+      body: bilgi ? JSON.stringify(bilgi) : undefined,
+    });
+  } catch {
+    throw new Error("Sunucuya ulaşılamadı. Biraz sonra yeniden dene.");
+  }
+  const veri = await yanit.json().catch(() => ({}));
+  if (!yanit.ok) throw new Error(typeof veri.detail === "string" ? veri.detail : "Bir sorun oldu. Biraz sonra yeniden dene.");
+  return veri;
+}
+
 const buSayfa = location.pathname.split("/").pop() || "index.html";
 const baglantilar = (liste) =>
   liste
@@ -36,6 +58,15 @@ document.getElementById("ust").innerHTML = `
       <a class="giris" href="giris.html">Giriş yap</a>
     </nav>
   </div>`;
+
+// Giriş yapılmışsa menüdeki "Giriş yap" yerine "Hesabım" yazar
+if (SUNUCU)
+  istek("GET", "/api/ben").then(({ uye }) => {
+    if (!uye) return;
+    const baglanti = document.querySelector(".menu .giris");
+    baglanti.href = "panel.html";
+    baglanti.textContent = "Hesabım";
+  }, () => {});
 
 // Telefonda menüyü aç / kapat
 const menu = document.getElementById("menu");
@@ -87,12 +118,4 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     dugmeler.forEach((d) => d.addEventListener("click", () => sec(d)));
   });
-
-  // Henüz sunucuya bağlı olmayan formlar: hiçbir bilgi gönderilmez veya saklanmaz
-  document.querySelectorAll("form[data-bagli-degil]").forEach((form) =>
-    form.addEventListener("submit", (olay) => {
-      olay.preventDefault();
-      form.querySelector(".form-not").hidden = false;
-    })
-  );
 });

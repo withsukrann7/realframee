@@ -16,31 +16,44 @@
   <main id="icerik">
     <section class="sayfa-bas"><h1>Hesabım</h1></section>
     <section class="bolum" style="padding-top:44px">
-      <p class="not panel-not">Bu ekran bir örnektir. Üyelik sistemi açılınca kendi analizlerin burada görünecek.</p>
-      <div class="sekmeler" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="gecmis">Geçmiş analizler</button><button type="button" role="tab" aria-selected="false" aria-controls="raporlar">Raporlarım</button><button type="button" role="tab" aria-selected="false" aria-controls="ayarlar">Hesap ayarları</button></div>
-      <div id="gecmis" class="tablo">
-        <table>
-          <thead><tr><th>Dosya</th><th>Araç</th><th>Tarih</th><th>Sonuç</th></tr></thead>
-          <tbody>
-            <tr><td>aile-fotografi.jpg</td><td>Deepfake Analizi</td><td>12.12.2026</td><td><b class="gercek">Gerçek görünüyor, %9</b></td></tr>
-            <tr><td>profil.png</td><td>Deepfake Analizi</td><td>10.12.2026</td><td><b class="sahte">Deepfake olabilir, %82</b></td></tr>
-            <tr><td>manzara.webp</td><td>Yapay Zekâ Görsel Analizi</td><td>08.12.2026</td><td><b class="belirsiz">Belirsiz, %58</b></td></tr>
-          </tbody>
-        </table>
+      <p class="not panel-not" role="status" hidden></p>
+      <div id="panel-icerik" hidden>
+        <div class="panel-ust">
+          <div class="sekmeler" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="gecmis">Geçmiş analizler</button><button type="button" role="tab" aria-selected="false" aria-controls="ayarlar">Hesap ayarları</button></div>
+          <button class="dugme cizgili" id="cikis" type="button">Çıkış yap</button>
+        </div>
+        <div id="gecmis">
+          <div class="tablo">
+            <table>
+              <thead><tr><th>Dosya</th><th>Araç</th><th>Tarih</th><th>Sonuç</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="form-kart" hidden><h3>Henüz analizin yok</h3><p style="margin:10px 0 24px">Giriş yapmışken analiz ettiğin fotoğrafların sonuçları burada görünür. Fotoğrafların kendisi saklanmaz.</p><a class="dugme" style="width:auto" href="yapay-gorsel-analizi.html">Yeni analiz başlat</a></div>
+        </div>
+        <div id="ayarlar" hidden>
+          <form id="ayar-formu" class="form-kart" style="max-width:600px">
+            <label class="alan">Ad soyad<input id="ayar-ad" name="ad" autocomplete="name" required></label>
+            <label class="alan">E-posta<input id="ayar-eposta" name="eposta" type="email" autocomplete="email" required></label>
+            <label class="alan">Yeni şifre (değiştirmek istemiyorsan boş bırak)<input id="ayar-sifre" name="yeni_sifre" type="password" autocomplete="new-password" minlength="8"></label>
+            <label class="alan">Mevcut şifren<input id="ayar-mevcut" name="mevcut_sifre" type="password" autocomplete="current-password" required></label>
+            <button class="dugme" type="submit">Değişiklikleri kaydet</button>
+            <p class="form-not not" role="status" hidden></p>
+          </form>
+          <form id="sil-formu" class="form-kart" style="max-width:600px;margin-top:24px">
+            <h3>Hesabı sil</h3>
+            <p style="margin:10px 0 20px">Hesabın ve analiz geçmişin kalıcı olarak silinir. Geri alınamaz.</p>
+            <label class="alan">Mevcut şifren<input id="sil-sifre" name="mevcut_sifre" type="password" autocomplete="current-password" required></label>
+            <button class="dugme cizgili" type="submit">Hesabımı sil</button>
+            <p class="form-not not" role="status" hidden></p>
+          </form>
+        </div>
       </div>
-      <div id="raporlar" hidden>
-        <div class="form-kart"><h3>Henüz kayıtlı raporun yok</h3><p style="margin:10px 0 24px">Bir sonuç ekranında "Rapor indir" düğmesine bastığında rapor burada da saklanacak.</p><a class="dugme" style="width:auto" href="deepfake-analizi.html">Yeni analiz başlat</a></div>
-      </div>
-      <form id="ayarlar" class="form-kart" style="max-width:600px" data-bagli-degil hidden>
-        <label class="alan">Ad soyad<input id="ayar-ad" autocomplete="name"></label>
-        <label class="alan">E-posta<input id="ayar-eposta" type="email" autocomplete="email"></label>
-        <label class="alan">Yeni şifre<input id="ayar-sifre" type="password" autocomplete="new-password" minlength="8"></label>
-        <button class="dugme" type="submit">Değişiklikleri kaydet</button>
-        <p class="form-not not" role="status" hidden>Kaydedilmedi. Üyelik sistemi henüz açılmadı.</p>
-      </form>
     </section>
   </main>
 
   <footer class="alt" id="alt"></footer>
+  <script src="js/analiz.js"></script>
+  <script src="js/uyelik.js"></script>
 </body>
 </html>

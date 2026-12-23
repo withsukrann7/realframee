@@ -230,6 +230,12 @@ tr:last-child td{border-bottom:0}
 td .gercek{color:var(--gercek)}td .belirsiz{color:var(--altin-koyu)}td .sahte{color:var(--sahte)}
 td b{font-weight:600}
 .panel-not{margin-bottom:24px}
+td{overflow-wrap:anywhere}
+.panel-ust{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.panel-ust .sekmeler{margin:0}
+.panel-ust .dugme{min-height:46px;padding:9px 22px;font-size:15px}
+.satir-sil{min-height:36px;padding:4px 10px;border:0;background:none;color:var(--gri);font-size:15px;text-decoration:underline;cursor:pointer}
+.satir-sil:hover{color:var(--sahte)}
 
 /* Alt bilgi */
 .alt{background:#000;color:#fff;padding:64px var(--kenar) 36px;font-size:15px}
@@ -282,6 +288,7 @@ td b{font-weight:600}
   tr:last-child{border-bottom:0}
   td{display:block;padding:2px 0;border:0;font-size:15px}
   td:first-child{font-weight:600}
+  .satir-sil{padding-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 

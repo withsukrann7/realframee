@@ -26,7 +26,11 @@ Mac'te `python` yerine `python3` yaz. Sonra tarayıcıda `http://localhost:8000`
 | `sunucu/araclar/deepfake.py` | **Deepfake modeli buraya eklenecek**, kurallar dosyanın başında |
 | `sunucu/araclar/yapay_gorsel.py` | Yapay görsel modeli |
 | `sunucu/araclar/yapay_gorsel_katmani.json` | Kaggle'da eğitilen karar katmanı (yalnızca ödev için) |
+| `sunucu/uyelik.py` | Kayıt, giriş, analiz geçmişi ve iletişim mesajları |
+| `sunucu/mesajlar.py` | İletişim formundan gelen mesajları gösterir: `python sunucu/mesajlar.py` |
 | `sunucu/ortak.py` | İki aracın ortak sonuç biçimi |
+
+Üyeler ve mesajlar GitHub'a gitmez; bilgisayarında kullanıcı klasöründeki `realframe-veri/realframe.db` dosyasında durur. Bu yüzden her bilgisayarın üyeleri ayrıdır.
 
 Modelin yeni bir kütüphaneye ihtiyacı olursa `sunucu/gereksinimler.txt` dosyasına ekle. Büyük model dosyalarını GitHub'a koyma.
 
@@ -40,6 +44,7 @@ Modelin yeni bir kütüphaneye ihtiyacı olursa `sunucu/gereksinimler.txt` dosya
 | Örnek sonuçlardaki yazı ve yüzdeler | `js/ornekler.js` |
 | Yükleme alanı ve sonuç ekranı | `js/analiz.js` |
 | Analiz motoruna bağlantı | `js/api.js` |
+| Giriş, kayıt, panel ve iletişim formu | `js/uyelik.js` |
 
 ## Sayfalar
 
@@ -66,7 +71,7 @@ Kullandığı veri setleri (OpenFake, Community Forensics) **ticari kullanıma i
 
 - **Deepfake Analizi:** Fotoğraf seçilip önizlenir, ama model eklenmediği için sonuç üretilmez.
 - **Örnekler:** Ekrandaki sonuçlar "Örnek sonuç" etiketi taşır ve gerçek ölçüm değildir.
-- **Giriş, kayıt, iletişim formu ve panel:** Yalnızca tasarımdır, hiçbir bilgi gönderilmez veya saklanmaz.
+- **Şifremi unuttum ve e-posta doğrulama:** E-posta gönderen bir hizmet gerektirir, eklenmedi.
 - **Yasal metinler:** Köşeli parantezli yerler doldurulmalı, metinler bir hukukçuya gösterilmelidir.
 
 ## Görsellerin kaynağı
